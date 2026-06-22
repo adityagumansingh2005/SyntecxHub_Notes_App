@@ -59,7 +59,7 @@ function App() {
                 content,
                 category,
                 color,
-                updatedAt: new Date().toLocaleString(),
+                updatedAt: new Date().toISOString(),
               }
             : note
         )
@@ -74,8 +74,8 @@ function App() {
         category,
         color,
         pinned: false,
-        createdAt: new Date().toLocaleString(),
-        updatedAt: new Date().toLocaleString(),
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
       }
       setNotes([newNote, ...notes])
     }
@@ -338,7 +338,11 @@ function App() {
                   <div className="note-footer">
                     <small className="word-count">📊 {getWordCount(note.content)} words</small>
                     <small className="note-date">
-                      {new Date(note.updatedAt).toLocaleDateString()}
+                      {new Date(note.updatedAt).toLocaleDateString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        year: 'numeric'
+                      })}
                     </small>
                   </div>
                 </div>
